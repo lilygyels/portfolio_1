@@ -217,11 +217,12 @@ const CSS = `
   .nav-links a.active { color:var(--gold); }
   .nav-links a.active::after { width:100%; }
   .nav-right { display:flex; gap:1rem; align-items:center; }
-  .hamburger { display:none; background:none; border:none; cursor:pointer; color:var(--text); font-size:1.4rem; }
-  .mobile-menu { display:none; position:fixed; inset:0; background:var(--bg); z-index:99; flex-direction:column; align-items:center; justify-content:center; gap:2rem; }
+  .hamburger { display:none; background:none; border:none; cursor:pointer; color:var(--text); font-size:1.4rem; min-width:44px; min-height:44px; line-height:1; }
+  .mobile-menu { display:none; position:fixed; inset:0; background:var(--bg); z-index:300; flex-direction:column; align-items:center; justify-content:center; gap:2rem; }
   .mobile-menu.open { display:flex; animation:fadeIn .25s ease; }
   .mobile-menu a { font-family:var(--font-head); font-size:2rem; font-weight:700; color:var(--muted); transition:color .2s; }
   .mobile-menu a:hover { color:var(--gold); }
+  .mobile-close { position:absolute; top:1.25rem; right:5%; width:48px; height:48px; display:grid; place-items:center; background:rgba(248,250,252,.08); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:1.35rem; cursor:pointer; z-index:301; }
 
   /* Section */
   section { min-height:100vh; padding:calc(var(--nav-h) + 60px) clamp(1.1rem,5vw,5rem) 80px; position:relative; }
@@ -330,8 +331,10 @@ const CSS = `
     .hero-sub { margin-left:auto; margin-right:auto; }
     .hero-btns { justify-content:center; }
     .hero-visual { order:-1; }
-    .avatar-ring { width:clamp(180px,48vw,240px); height:clamp(180px,48vw,240px); }
-    .floating-badge { display:none; }
+    .hero-visual > div { display:flex; flex-direction:column; align-items:center; gap:.7rem; }
+    .avatar-ring { width:clamp(180px,48vw,240px); height:clamp(180px,48vw,240px); animation:none; }
+    .avatar-inner { animation:none; }
+    .floating-badge { position:static; display:inline-flex; align-items:center; justify-content:center; width:min(100%,260px); white-space:normal; }
     .about-grid, .skills-grid, .experience-grid { grid-template-columns:1fr; gap:2.5rem; }
     .contact-grid { grid-template-columns:1fr; }
     .nav-links { display:none; }
@@ -397,11 +400,11 @@ function Nav({ active }) {
           ))}
         </ul>
         <div className="nav-right">
-          <button className="hamburger" onClick={() => setOpen(true)}>☰</button>
+          <button className="hamburger" type="button" aria-label="Open menu" onClick={() => setOpen(true)}>{"\u2630"}</button>
         </div>
       </nav>
       <div className={`mobile-menu ${open ? "open" : ""}`}>
-        <button style={{ position: "absolute", top: "1.5rem", right: "5%", background: "none", border: "none", color: "var(--text)", fontSize: "1.5rem", cursor: "pointer" }} onClick={() => setOpen(false)}>✕</button>
+        <button className="mobile-close" type="button" aria-label="Close menu" onClick={() => setOpen(false)}>{"\u00d7"}</button>
         {NAV.map((n) => <a key={n} href={`#${n.toLowerCase()}`} onClick={(e) => { e.preventDefault(); scroll(n); }}>{n}</a>)}
       </div>
     </>
